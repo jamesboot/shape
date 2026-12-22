@@ -12,11 +12,12 @@ ml purge
 ml Singularity/3.6.4
 
 # Input parameters
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v4
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${RNAFRAMEWORK_IMG:?Set RNAFRAMEWORK_IMG in config.sh}"
 ITER=("Ala" "Pro" "Pro_Dic")
-
-# Static directories
-LEONORE=/camp/lab/bauerd/home/shared/singularity/amchakrabarti-leonore-0.1.0.img
 
 # Loop through Amino Acids
 for AA in ${ITER[@]}
@@ -43,7 +44,7 @@ do
         cd "$DIR" # Change to the directory of the XML file
         # Run rf-wiggle for each XML file
         singularity exec \
-            -B ${PROJDIR}:${PROJDIR} ${LEONORE} \
+            -B ${PROJDIR}:${PROJDIR} ${RNAFRAMEWORK_IMG} \
             rf-wiggle --overwrite "$FILE"
         echo "Finished processing: $FILE"
         cd "$PROJDIR"  # Return to the project directory

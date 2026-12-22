@@ -12,11 +12,12 @@ ml purge
 ml Singularity/3.6.4
 
 # Input parameters
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v4
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${RNAFRAMEWORK_IMG:?Set RNAFRAMEWORK_IMG in config.sh}"
 ITER=("Ala" "Pro")
-
-# Static directories
-LEONORE=/camp/lab/bauerd/home/shared/singularity/amchakrabarti-leonore-0.1.0.img
 
 # Loop through Amino Acids
 for AA in ${ITER[@]}
@@ -36,7 +37,7 @@ do
         FILENAME=$(basename "$RC")
         # Run rf-rctools view
         singularity exec \
-            -B ${PROJDIR}:${PROJDIR} ${LEONORE} \
+            -B ${PROJDIR}:${PROJDIR} ${RNAFRAMEWORK_IMG} \
             rf-rctools view -t \
                 ${RC} > ${OUTPATH}/${FILENAME%.rc}_cov.txt
     done

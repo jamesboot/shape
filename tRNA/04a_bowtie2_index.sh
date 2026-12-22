@@ -14,10 +14,15 @@ ml purge
 ml Bowtie2/2.5.1-GCC-12.3.0
 
 # Directories
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v2
-INDEXDIR=${PROJDIR}/02_bowtie2_index
-INPUT1=${PROJDIR}/tRNA_Ala_AGC_2_1.fa
-INPUT2=${PROJDIR}/tRNA_Pro_TGG_3_5.fa
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${REFDIR:?Set REFDIR in config.sh}"
+: "${FASTA_ALA:?Set FASTA_ALA in config.sh}"
+: "${FASTA_PRO:?Set FASTA_PRO in config.sh}"
+INDEXDIR=${REFDIR}/02_bowtie2_index
+INPUT1=${FASTA_ALA}
+INPUT2=${FASTA_PRO}
 
 # Make directories
 mkdir -p ${INDEXDIR}

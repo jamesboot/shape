@@ -28,9 +28,12 @@ UMI_R2="NNNNNNNNNN"
 HARDCLIP=19  # 27 or 19 depending on the library
 
 # Directories
-# Edit
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v3
-DESIGN=${PROJDIR}/concat_reads/samplesheet_concat.csv
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${READS_SHEET:?Set READS_SHEET in config.sh}"
+DESIGN=${READS_SHEET}
 # Do not edit
 THREADS=${SLURM_CPUS_PER_TASK}
 RESULTSDIR=${PROJDIR}/01_preprocess_reads_outs

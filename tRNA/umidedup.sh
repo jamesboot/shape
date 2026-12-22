@@ -15,14 +15,19 @@ ml purge
 ml Anaconda3/2020.07
 
 # Directories
-# Edit
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v3
-DESIGN=${PROJDIR}/samplesheet.csv
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${DEDUP_SHEET:?Set DEDUP_SHEET in config.sh}"
+# Which alignments to deduplicate: Ala or Pro. For Ala, submit with --export=ALL,TRNA=Ala
+TRNA=${TRNA:-Pro}
+DESIGN=${DEDUP_SHEET}
 # Do not edit
 THREADS=${SLURM_CPUS_PER_TASK}
 SAMPLE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${DESIGN} | cut -d ',' -f 1)
-ALIGNDIR=${PROJDIR}/02_bowtie2_outs/tRNA_Pro_index
-UMIDIR=${PROJDIR}/06_umi_dedup_Pro
+ALIGNDIR=${PROJDIR}/02_bowtie2_outs/tRNA_${TRNA}_index
+UMIDIR=${PROJDIR}/06_umi_dedup_${TRNA}
 
 # Make dir
 mkdir -p ${UMIDIR}

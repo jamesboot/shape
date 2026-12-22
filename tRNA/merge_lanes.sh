@@ -10,8 +10,11 @@
 #SBATCH --mem=32G
 
 # Directories
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v3
-FASTQDIR=/nemo/stp/sequencing/inputs/instruments/fastq/20250722_LH00442_0158_A232WTHLT3/fastq/PM23265
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${FASTQDIR:?Set FASTQDIR in config.sh}"
 OUTDIR=${PROJDIR}/merged_reads
 
 # Create output directory if it does not exist

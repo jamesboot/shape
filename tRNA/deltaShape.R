@@ -5,7 +5,9 @@ library(dplyr)
 library(ggplot2)
 library(XML)
 
-setwd('../trna_shape_v4/')
+# Work in the project folder: give it as an argument, or run this from there
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) > 0) setwd(args[1])
 
 # Plot difference between Proline and Pro-Dicer within treatment
 
@@ -74,7 +76,7 @@ ggplot(data.frame(delta_mean), aes(seq_along(delta_mean), delta_mean)) +
 ggsave(plot = last_plot(),
        file = 'DMS_Pro_v_Dicer_Delta.png')
 
-# Now calculate delta and plot - for Pro vs Dicer DMS
+# Now calculate delta and plot - for Pro vs Dicer 5NIA
 delta_mean <- reactivities$Pro_5NIA$row_mean - reactivities$ProDic_5NIA$row_mean
 delta_p_sd <- reactivities$Pro_5NIA$mean_p_sd - reactivities$ProDic_5NIA$mean_p_sd
 delta_m_sd <- reactivities$Pro_5NIA$mean_m_sd - reactivities$ProDic_5NIA$mean_m_sd
@@ -86,7 +88,7 @@ ggplot(data.frame(delta_mean), aes(seq_along(delta_mean), delta_mean)) +
   theme_bw() +
   xlab('tRNA Position') +
   ylab('Delta Norm SHAPE Reactivity') +
-  ggtitle('Pro vs Dicer DMS')
+  ggtitle('Pro vs Dicer 5NIA')
 
 ggsave(plot = last_plot(),
        file = '5NIA_Pro_v_Dicer_Delta.png')

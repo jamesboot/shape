@@ -10,11 +10,16 @@
 #SBATCH --mem=32G
 
 # Directories
-# Edit
-BASEDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos
-SHEET1=${BASEDIR}/trna_shape_v3/samplesheet_sort.csv
-SHEET2=${BASEDIR}/trna_shape_v2/samplesheet_sort.csv
-OUTDIR=${BASEDIR}/trna_shape_v3/concat_reads
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${REPODIR:?Set REPODIR in config.sh}"
+: "${RUN1_SHEET:?Set RUN1_SHEET in config.sh}"
+: "${RUN2_SHEET:?Set RUN2_SHEET in config.sh}"
+SHEET1=${RUN1_SHEET}
+SHEET2=${RUN2_SHEET}
+OUTDIR=${PROJDIR}/concat_reads
 
 # Check if the samplesheets exist
 if [[ ! -f ${SHEET1} ]] || [[ ! -f ${SHEET2} ]]; then
@@ -58,7 +63,7 @@ done
 
 # Now create a new samplesheet with the concatenated reads
 # Use the 01_samplesheet.sh script to create the samplesheet
-bash /nemo/stp/babs/working/bootj/github/RNA_SHAPE/tRNA/01_samplesheet.sh ${OUTDIR} ${OUTDIR}/samplesheet_concat.csv
+bash ${REPODIR}/tRNA/01_samplesheet.sh ${OUTDIR} ${OUTDIR}/samplesheet_concat.csv
 
 # Check if the samplesheet was created successfully
 if [[ ! -f ${OUTDIR}/samplesheet_concat.csv ]]; then

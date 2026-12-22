@@ -12,8 +12,12 @@ ml purge
 ml Singularity/3.6.4
 
 # Input parameters
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v4
-META=${PROJDIR}/meta.csv
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${RNAFRAMEWORK_IMG:?Set RNAFRAMEWORK_IMG in config.sh}"
+: "${META:?Set META in config.sh}"
 
 ITER=("Ala" "Pro")
 
@@ -30,9 +34,6 @@ mapfile -t Pro_Dic_5NIA < <(grep -w 'Pro_Dic' $META | grep -w '5NIA' | cut -d ',
 mapfile -t Ala_DMSO < <(grep -w 'Ala' $META | grep -w 'DMSO' | cut -d ',' -f 1)
 mapfile -t Pro_DMSO < <(grep -w 'Pro' $META | grep -w 'DMSO' | cut -d ',' -f 1)
 mapfile -t Pro_Dic_DMSO < <(grep -w 'Pro_Dic' $META | grep -w 'DMSO' | cut -d ',' -f 1)
-
-# Static directories
-LEONORE=/camp/lab/bauerd/home/shared/singularity/amchakrabarti-leonore-0.1.0.img
 
 # Variables
 AMINO_ACIDS=("Ala" "Pro" "Pro_Dic")
@@ -124,7 +125,7 @@ do
                 echo "Running rf-norm for DMS"
                 # Run rf-norm for DMS
                 singularity exec \
-                    -B ${PROJDIR}:${PROJDIR} ${LEONORE} \
+                    -B ${PROJDIR}:${PROJDIR} ${RNAFRAMEWORK_IMG} \
                     rf-norm \
                         --processors ${SLURM_CPUS_PER_TASK} \
                         --overwrite \
@@ -151,7 +152,7 @@ do
                 echo "Running rf-norm for 5NIA"
                 # Run rf-norm for 5NIA
                 singularity exec \
-                    -B ${PROJDIR}:${PROJDIR} ${LEONORE} \
+                    -B ${PROJDIR}:${PROJDIR} ${RNAFRAMEWORK_IMG} \
                     rf-norm \
                         --processors ${SLURM_CPUS_PER_TASK} \
                         --overwrite \

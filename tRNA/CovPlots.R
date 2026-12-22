@@ -1,7 +1,8 @@
 # Script for coverage plots of tRNA
 
-# Setwd
-setwd('/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v4')
+# Work in the project folder: give it as an argument, or run this from there
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) > 0) setwd(args[1])
 
 # Packages
 library(data.table)

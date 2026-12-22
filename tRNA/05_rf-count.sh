@@ -13,26 +13,29 @@ ml SAMtools/1.18-GCC-12.3.0
 ml Singularity/3.6.4
 
 # Input parameters
-PROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v4
-OLDPROJDIR=/nemo/stp/babs/working/bootj/projects/bauerd/nuno.santos/trna_shape_v2
+# Load settings: see config.example.sh
+CONFIG=${CONFIG:-./config.sh}
+source "${CONFIG}" || exit 1
+: "${PROJDIR:?Set PROJDIR in config.sh}"
+: "${REFDIR:?Set REFDIR in config.sh}"
+: "${FASTA_ALA:?Set FASTA_ALA in config.sh}"
+: "${FASTA_PRO:?Set FASTA_PRO in config.sh}"
+: "${RNAFRAMEWORK_IMG:?Set RNAFRAMEWORK_IMG in config.sh}"
+: "${SAMTOOLS:?Set SAMTOOLS in config.sh}"
 
 INPUT1=${PROJDIR}/06_umi_dedup_Ala
 INPUT2=${PROJDIR}/06_umi_dedup_Pro
 
-INDEXDIR=${OLDPROJDIR}/02_bowtie2_index
+INDEXDIR=${REFDIR}/02_bowtie2_index
 INDEX1=${INDEXDIR}/tRNA_Ala_index
-FASTA1=${OLDPROJDIR}/tRNA_Ala_AGC_2_1.fa
+FASTA1=${FASTA_ALA}
 INDEX2=${INDEXDIR}/tRNA_Pro_index
-FASTA2=${OLDPROJDIR}/tRNA_Pro_TGG_3_5.fa
-
-# Static directories
-LEONORE=/camp/lab/bauerd/home/shared/singularity/amchakrabarti-leonore-0.1.0.img
-SAMTOOLS=/camp/apps/eb/software/SAMtools/1.18-GCC-12.3.0/bin/samtools
+FASTA2=${FASTA_PRO}
 
 # Run rf-count for tRNA_Ala
 OUTDIR1=${PROJDIR}/03_rf-count_Ala_outs
 singularity exec \
-    -B ${PROJDIR}:${PROJDIR} -B ${INDEXDIR}:${INDEXDIR} -B ${SAMTOOLS}:${SAMTOOLS} ${LEONORE} \
+    -B ${PROJDIR}:${PROJDIR} -B ${INDEXDIR}:${INDEXDIR} -B ${SAMTOOLS}:${SAMTOOLS} ${RNAFRAMEWORK_IMG} \
         rf-count \
         --overwrite \
         --fasta ${FASTA1} \
@@ -48,7 +51,7 @@ singularity exec \
 # Run rf-count for tRNA_Pro
 OUTDIR2=${PROJDIR}/03_rf-count_Pro_outs
 singularity exec \
-    -B ${PROJDIR}:${PROJDIR} -B ${INDEXDIR}:${INDEXDIR} -B ${SAMTOOLS}:${SAMTOOLS} ${LEONORE} \
+    -B ${PROJDIR}:${PROJDIR} -B ${INDEXDIR}:${INDEXDIR} -B ${SAMTOOLS}:${SAMTOOLS} ${RNAFRAMEWORK_IMG} \
         rf-count \
         --overwrite \
         --fasta ${FASTA2} \

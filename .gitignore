@@ -1,0 +1,5 @@
+config.sh
+.DS_Store
+.Rhistory
+slurm-*.out
+logs/
